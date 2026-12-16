@@ -247,6 +247,17 @@
     });
     return list;
   }
+  // The CV combines jobs and internships. Leave education and custom sections in place.
+  function newestWorkFirst(entries) {
+    const isWork = row => /^(?:(?:professional|work) experience|internships?)$/i.test(clean(row.category));
+    function startMonth(row) {
+      const match = clean(row.period).match(/^(\d{4})(?:\s*[./-]\s*(0?[1-9]|1[0-2])(?!\d))?/);
+      return match ? Number(match[1]) * 12 + Number(match[2] || 0) : -1;
+    }
+    const work = entries.filter(isWork).sort((a,b) => startMonth(b) - startMonth(a));
+    let next = 0;
+    return entries.map(row => isWork(row) ? work[next++] : row);
+  }
   function experiencePage() {
     const section = el('section','experience-page',el('h1','',labels.experience));
     section.id = 'experience';
@@ -322,6 +333,7 @@
       const value = data[key];
       content[key] = Array.isArray(value) ? value.filter(row => clean(row.title) || clean(row.text)) : clean(value);
     }
+    content.experience = newestWorkFirst(content.experience || []);
     const allPapers = content.publications || [];
     selected = allPapers.filter(p => p.selected !== false);
     if (!selected.length) selected = clean(data.publicationsNote);
