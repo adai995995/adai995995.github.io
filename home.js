@@ -97,7 +97,7 @@
   function profile(name) {
     const holder = $('#profile');
     const photo = el('img','avatar');
-    photo.src = 'assets/avatar.jpg';
+    photo.src = document.body?.dataset?.avatar || 'assets/avatar.jpg';
     photo.alt = '';
     const bio = el('div','bio',el('h2','',name));
     for (const key of ['role','affiliation']) if (clean(data[key])) bio.append(el('div',key,clean(data[key])));
