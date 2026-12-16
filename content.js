@@ -33,7 +33,7 @@ window.HOMEPAGE = {
   ],
   "publicationsNote": "Nothing to select (yet). I’ll update this section when I get my first paper into OSDI, SOSP, NSDI, or SIGCOMM.",
   "publications": [],
-  "experienceIntro": "In secondary school, I competed in math olympiads and the Olympiad in Informatics (OI). My collection of notable awards doubles as a textbook example of the empty set (∅).\n\nI spent countless hours learning front-end and back-end development. Then LLMs came along, and I lost to **natural language**, the one programming language I’d been fluent in since kindergarten.\n\nI’m a firm believer in keeping a **human in the loop**. I think I’m here to tell Claude Code and Codex what to do. They think I’m here to click “Allow.” ",
+  "experienceIntro": "In secondary school, I competed in math olympiads and the Olympiad in Informatics (OI). My collection of notable awards doubles as a textbook example of the empty set (∅).\n\nI spent countless hours learning front-end and back-end development. Then LLMs came along, and I lost to **natural language**, the one programming language I’d been fluent in since kindergarten.\n\nI’m a firm believer in keeping a human in the loop, and an even firmer believer in keeping that human in charge. Claude Code and Codex may outcode me. They don’t outrank me.",
   "experienceHighlights": [
     {
       "title": "Connecting 10,000 Ascend 910B NPUs",
